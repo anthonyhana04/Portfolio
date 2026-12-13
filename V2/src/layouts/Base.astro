@@ -1,0 +1,292 @@
+---
+import '@fontsource-variable/newsreader/opsz.css'
+import '@fontsource-variable/newsreader/opsz-italic.css'
+import '../styles/global.css'
+import { site, socials } from '../data'
+
+interface Props {
+  /** Page name, shown in the tab. Leave out on the home page. */
+  title?: string
+  description?: string
+}
+
+const { title, description = site.description } = Astro.props
+const here = Astro.url.pathname
+
+const nav = [
+  { label: 'about', href: '/about/' },
+  { label: 'experience', href: '/experience/' },
+  { label: 'blog', href: '/blog/' },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Apply the saved theme before first paint so dark mode doesn't flash light.
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light')
+      } catch {}
+    </script>
+    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ede6d6" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="site-title" rel="author" href="/">{site.name}</a>
+        <nav class="site-nav" aria-label="Main">
+          <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+          <label for="nav-trigger" aria-label="Toggle navigation menu">
+            <span class="menu-icon"><span></span><span></span></span>
+          </label>
+          <button class="theme-toggle-icon" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <span class="icon-container" aria-hidden="true">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5" /><g class="sun-rays"><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></g></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /><path class="moon-star" stroke="none" d="M18.6 1.2 Q19.05 3.75 21.6 4.2 Q19.05 4.65 18.6 7.2 Q18.15 4.65 15.6 4.2 Q18.15 3.75 18.6 1.2 Z" /></svg>
+            </span>
+          </button>
+          <div class="trigger">
+            {nav.map((item) => (
+              <a class="page-link" href={item.href} aria-current={here.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <ul class="contact-list">
+          <li class="name">{site.name}</li>
+          <li>
+            <a href={`mailto:${site.email}`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="grey" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <a href={site.resume} target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="grey" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+              resume
+            </a>
+          </li>
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label}: ${s.handle}`}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="grey" aria-hidden="true"><path d={s.icon} /></svg>
+                {s.handle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      // Switch between light and dark and remember it. The theme-anim class arms the
+      // icon animations (star pop, ray flare) so they play on toggles, not on page load.
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const root = document.documentElement
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+        root.classList.add('theme-anim')
+        root.setAttribute('data-theme', next)
+        try { localStorage.setItem('theme', next) } catch {}
+      })
+    </script>
+  </body>
+</html>
+
+<style>
+  /* ---------- header (after andyrdt.com; lowercase slash nav after henr.ee) ---------- */
+  .site-header {
+    position: relative;
+    min-height: 55.95px;
+    border-bottom: 2px solid var(--line-soft);
+  }
+  .site-header .wrap::after { content: ""; display: table; clear: both; }
+
+  .site-title {
+    float: left;
+    margin-bottom: 0;
+    color: var(--fg);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 60.75px;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .site-title:hover, .site-title:visited { color: var(--fg); text-decoration: none; }
+
+  .site-nav { float: right; line-height: 60.75px; }
+  .site-nav .nav-trigger { display: none; }
+  .site-nav label[for="nav-trigger"] { display: none; }
+  .site-nav .trigger { display: inline-block; }
+
+  .site-nav .page-link { color: var(--fg); text-decoration: none; line-height: 1.5; }
+  .site-nav .page-link:hover { color: var(--accent); text-decoration: none; }
+  .site-nav .page-link[aria-current] { color: var(--accent); }
+  @media screen and (min-width: 601px) {
+    .site-nav .page-link + .page-link::before { content: "/"; margin: 0 0.55em; color: var(--line); }
+  }
+
+  .theme-toggle-icon {
+    display: inline-block;
+    margin-right: 20px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--fg);
+    font-size: 18px;
+    line-height: 1.5;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .theme-toggle-icon:hover { opacity: 1; }
+  .icon-container {
+    position: relative;
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+  .icon-sun, .icon-moon {
+    position: absolute;
+    inset: 3px;
+    display: block;
+    overflow: visible;
+    transition: transform 0.3s ease;
+  }
+  .icon-moon { transform: translateY(120%); }
+  .moon-star { fill: currentColor; transform: scale(0); transform-box: fill-box; transform-origin: center; }
+  .sun-rays { transform-box: fill-box; transform-origin: center; }
+  :global([data-theme="dark"]) .icon-sun { transform: translateY(-120%) rotate(90deg); }
+  :global([data-theme="dark"]) .icon-moon { transform: none; }
+  :global([data-theme="dark"]) .moon-star { transform: none; }
+  :global([data-theme="dark"]) .sun-rays { transform: scale(0); }
+  :global([data-theme="dark"].theme-anim) .moon-star { animation: star-pop 0.6s ease 0.25s both; }
+  :global(.theme-anim:not([data-theme="dark"])) .sun-rays { animation: ray-flare 0.6s ease 0.25s both; }
+
+  @keyframes star-pop {
+    from { transform: scale(0) rotate(-240deg); }
+    55% { transform: scale(1.7) rotate(20deg); }
+    80% { transform: scale(0.8) rotate(-10deg); }
+    to { transform: none; }
+  }
+  @keyframes ray-flare {
+    from { transform: scale(0) rotate(-90deg); }
+    55% { transform: scale(1.2) rotate(10deg); }
+    80% { transform: scale(0.9) rotate(-4deg); }
+    to { transform: none; }
+  }
+
+  /* phones: hamburger menu with a dropdown card */
+  @media screen and (max-width: 600px) {
+    .site-nav { position: absolute; top: 9px; right: 15px; }
+
+    .site-nav label[for="nav-trigger"] {
+      position: relative;
+      z-index: 2;
+      display: block;
+      float: right;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+    }
+    .menu-icon { position: absolute; top: 13px; left: 8px; width: 20px; height: 10px; }
+    .menu-icon span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--fg);
+      opacity: 0.6;
+      transition: transform 0.25s ease;
+    }
+    .menu-icon span:first-child { top: 0; }
+    .menu-icon span:last-child { top: 8px; }
+    .site-nav input:checked ~ label[for="nav-trigger"] .menu-icon span:first-child { transform: translateY(4px) rotate(45deg); }
+    .site-nav input:checked ~ label[for="nav-trigger"] .menu-icon span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+    .site-nav input ~ .trigger {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 150px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background-color: var(--card);
+      box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+      text-align: left;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+    }
+    .site-nav input ~ .trigger .page-link {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .site-nav input:checked ~ .trigger {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s;
+    }
+    .site-nav input:checked ~ .trigger .page-link { opacity: 1; transform: none; }
+    .site-nav input:checked ~ .trigger .page-link:nth-child(1) { transition-delay: 0.075s; }
+    .site-nav input:checked ~ .trigger .page-link:nth-child(2) { transition-delay: 0.11s; }
+    .site-nav input:checked ~ .trigger .page-link:nth-child(3) { transition-delay: 0.145s; }
+
+    .site-nav .page-link { display: block; margin: 0; padding: 9px 20px; text-align: left; line-height: 1.4; }
+    .site-nav .page-link:hover { color: var(--accent); text-decoration: none; }
+    .site-nav .page-link + .page-link { position: relative; }
+    .site-nav .page-link + .page-link::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .theme-toggle-icon {
+      display: block;
+      float: right;
+      height: 36px;
+      margin: 0 16px 0 0;
+      padding: 0 8px;
+      line-height: 36px;
+      opacity: 0.6;
+    }
+  }
+
+  /* ---------- main ---------- */
+  main { flex: 1; padding-block: 30px; }
+
+  /* ---------- footer (copied from andyrdt.com) ---------- */
+  .site-footer {
+    border-top: 1px solid var(--line-soft);
+    padding: 15px 0 30px;
+    color: #828282;
+    font-size: 14.4px;
+  }
+  .contact-list a { display: flex; align-items: center; width: fit-content; }
+  .contact-list svg { flex: none; margin-right: 5px; }
+</style>

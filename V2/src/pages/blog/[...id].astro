@@ -1,0 +1,58 @@
+---
+// One blog post, after andyrdt.com: centred title and date, then the Markdown body.
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { site } from '../../data'
+import { fullDate, getPosts, type Post } from '../../blog'
+
+export async function getStaticPaths() {
+  // Posts with an `href` live elsewhere, so they get no page here.
+  const posts = await getPosts()
+  return posts.filter((p) => !p.data.href).map((post) => ({ params: { id: post.id }, props: { post } }))
+}
+
+const { post } = Astro.props as { post: Post }
+const { Content } = await render(post)
+const authors = post.data.authors
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">{post.data.title}</h1>
+      <div class="post-meta">
+        {authors && authors.join(', ') !== site.name && <p class="post-authors">{authors.join(', ')}</p>}
+        <p class="post-date"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fullDate(post.data.date)}</time></p>
+      </div>
+    </header>
+
+    <div class="post-content">
+      <Content />
+    </div>
+
+    <p class="back"><a href="/blog/">← All posts</a></p>
+  </article>
+</Base>
+
+<style>
+  /* copied from andyrdt.com */
+  .post-header { margin-bottom: 3em; text-align: center; }
+  .post-header::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 1px;
+    margin: 2rem auto 0;
+    background-color: var(--fg);
+  }
+  .post-title { font-size: 43.2px; font-weight: 500; line-height: 1.2; letter-spacing: 0.03rem; }
+  .post-meta { color: #828282; font-size: 15.75px; }
+  .post-authors { color: var(--fg); font-size: 1.08em; line-height: 1.45; }
+  .post-date { margin-top: 0.2em; color: var(--fg-2); }
+
+  .back { margin-top: 2.5em; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .post-title { font-size: 34px; }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+// Logo + role rows joined by a thin line, sitting straight on the page.
+import { Image } from 'astro:assets'
+import type { Entry } from '../data'
+
+interface Props {
+  entries: Entry[]
+}
+
+const { entries } = Astro.props
+---
+
+<ul class="list">
+  {entries.map((e) => (
+    <li class="entry">
+      <div class="rail">
+        {e.logo ? <Image src={e.logo} alt="" width={40} class="icon" /> : <span class="icon mono" aria-hidden="true">{e.org[0]}</span>}
+      </div>
+      <div class="main">
+        <div class="top">
+          <div class="head">
+            <h3>{e.title}</h3>
+            <span class="at">at {e.orgHref ? <a href={e.orgHref} target="_blank" rel="noopener">{e.org}</a> : e.org}</span>
+          </div>
+          <span class="date">{e.dates}</span>
+        </div>
+        <p class="desc">{e.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .list { margin: 0 -10px 1em; } /* rows bleed 10px so logos line up with the text */
+
+  .entry {
+    display: flex;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 5px;
+  }
+  .entry:nth-child(even) { background: var(--zebra); }
+
+  .rail { position: relative; flex: none; width: 20px; align-self: stretch; }
+  .rail :global(.icon) { position: relative; margin-top: 3px; }
+  /* stand-in when there's no logo: the org's first letter */
+  .mono {
+    display: grid;
+    place-items: center;
+    background: var(--card);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* the line joining one logo to the next */
+  .entry:not(:first-child) .rail::before,
+  .entry:not(:last-child) .rail::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    width: 2px;
+    background: var(--line);
+  }
+  .entry:not(:first-child) .rail::before { top: -7px; height: 8px; }
+  .entry:not(:last-child) .rail::after { top: 25px; bottom: -7px; }
+
+  .main { flex: 1; min-width: 0; }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; }
+
+  h3 { font-size: 17px; line-height: 26px; font-weight: 500; }
+  .at { font-size: 16px; font-style: italic; color: var(--fg-2); }
+  .date { font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .desc { font-size: 16px; line-height: 23px; color: var(--fg-2); }
+</style>

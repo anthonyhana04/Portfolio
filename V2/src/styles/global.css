@@ -1,0 +1,185 @@
+/*
+  Site-wide styles. Each component keeps its own styles in its .astro file.
+
+  The page is a quiet serif document on warm paper (after andyrdt.com, set in Newsreader);
+  the experience timeline keeps henr.ee's logo-and-line rows.
+  Colours for both themes are below; the toggle sets data-theme on <html>.
+*/
+
+:root,
+:root[data-theme="light"] {
+  --bg: #ede6d6;        /* oat paper */
+  --card: #e2d9c5;      /* paper cards, mobile menu */
+  --fg: #3b3833;
+  --fg-2: #5a554d;
+  --muted: #77705f;
+  --line: #cfc5ae;
+  --line-soft: #dbd2be;
+  --zebra: rgb(120 95 50 / 0.05);
+  --hover: rgb(120 95 50 / 0.09);
+  --accent: #a2521d;    /* burnt orange */
+  --shadow: 0 1px 2px rgb(60 40 10 / 0.07);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #002b36;
+  --card: #073642;
+  --fg: #a9b7b7;
+  --fg-2: #8fa0a2;
+  --muted: #869799;
+  --line: #11505f;
+  --line-soft: #0b3f4b;
+  --zebra: rgb(255 255 255 / 0.03);
+  --hover: rgb(255 255 255 / 0.06);
+  --accent: #e0915c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
+}
+
+:root {
+  --serif: "Newsreader Variable", Newsreader, Georgia, "Times New Roman", serif;
+  --radius: 8px;
+}
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 18px/1.65 var(--serif);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color .2s, color .2s;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+::selection { background: rgb(162 82 29 / 0.2); }
+
+/* soft cross-fade between pages (Chromium; ignored elsewhere), no JavaScript */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  body { transition: none; }
+}
+
+/* the reading column */
+.wrap {
+  width: 100%;
+  max-width: 710px; /* 640px of content, like andyrdt.com */
+  margin: 0 auto;
+  padding: 0 35px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- writing ---------- */
+
+.prose p { margin-bottom: 0.9em; }
+
+/* section headings on the page (h1 on About, h2 elsewhere) */
+.section {
+  margin: 1.5em 0 0.55em;
+  font-size: 1.55rem;
+  line-height: 1.3;
+  font-weight: 450;
+}
+main > .section:first-child,
+main > .sr-only:first-child + .section { margin-top: 0; }
+
+.note { color: var(--fg-2); font-style: italic; }
+
+/* small square logos in tables and timelines */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+/* ---------- blog post bodies (Markdown), after andyrdt.com ---------- */
+.post-content { margin-bottom: 30px; line-height: 1.7; text-align: justify; }
+.post-content > * + * { margin-top: 0; }
+.post-content :is(p, ul, ol, blockquote, pre, figure, table) { margin: 0 0 17.5px; }
+.post-content :is(h2, h3, h4) { margin: 2em 0 1em; padding-bottom: 0.2rem; line-height: 1.3; text-align: left; }
+.post-content h2 { font-size: 32.4px; font-weight: 450; }
+.post-content h3 { font-size: 27px; font-weight: 500; }
+.post-content h4 { font-size: 21.6px; font-weight: 500; }
+.post-content > :first-child { margin-top: 0; }
+.post-content :is(ul, ol) { margin-left: 30px; }
+.post-content ul { list-style: disc; }
+.post-content ol { list-style: decimal; }
+.post-content li + li { margin-top: 0.25em; }
+.post-content img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.post-content hr { margin: 2em auto; width: 80px; border: 0; border-top: 1px solid var(--line); }
+
+.post-content blockquote {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg-2);
+  font-size: 20.25px;
+  font-style: italic;
+  letter-spacing: -0.5px;
+}
+.post-content blockquote > :last-child { margin-bottom: 0; }
+
+.post-content code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--card);
+  font-size: 0.85em;
+}
+.post-content pre {
+  padding: 8px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--card) !important; /* Shiki sets its own; keep the paper colour */
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.post-content pre > code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Shiki writes light colours inline and dark ones as --shiki-dark; swap on the dark theme */
+:root[data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; }
+
+.post-content table { width: 100%; border-collapse: collapse; font-size: 16px; text-align: left; }
+.post-content :is(th, td) { padding: 8px 12px; border: 1px solid var(--line); }
+.post-content th { background: var(--card); font-weight: 500; }
+@media (max-width: 600px) {
+  .post-content { text-align: left; } /* justified text gaps badly on narrow screens */
+}
+
+/* footnotes */
+.post-content sup a { text-decoration: none; }
+.post-content .footnotes { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid var(--line-soft); color: var(--fg-2); font-size: 0.85em; }
+.post-content .footnotes h2 { margin-top: 0; font-size: 1.2em; }
+.post-content .footnotes ol { margin-left: 1.2em; }

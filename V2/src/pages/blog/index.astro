@@ -1,0 +1,133 @@
+---
+// The blog list, after andyrdt.com/blog: posts grouped by year, with tag filter chips.
+import Base from '../../layouts/Base.astro'
+import { site } from '../../data'
+import { getPosts, monthYear, postUrl } from '../../blog'
+
+const posts = await getPosts()
+
+const years: [number, typeof posts][] = []
+for (const p of posts) {
+  const y = p.data.date.getUTCFullYear()
+  const last = years.at(-1)
+  if (last && last[0] === y) last[1].push(p)
+  else years.push([y, [p]])
+}
+
+// Tags ordered by how many posts use them.
+const counts = new Map<string, number>()
+for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+const tags = [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)!)
+---
+
+<Base title="Blog" description={`Writing by ${site.name}.`}>
+  <h1 class="section">Blog</h1>
+
+  {posts.length === 0 && <p class="note">Nothing here yet. Check back soon.</p>}
+
+  {tags.length > 0 && (
+    <div class="blog-filter">
+      <button class="blog-chip blog-filter-btn active" type="button" data-tag="all">all</button>
+      {tags.map((t) => <button class="blog-chip blog-filter-btn" type="button" data-tag={t}>{t}</button>)}
+    </div>
+  )}
+
+  {years.map(([year, list]) => (
+    <section class="blog-year-section">
+      <h2 class="blog-year">{year}</h2>
+      <ul class="blog-list">
+        {list.map((p) => {
+          const authors = p.data.authors ?? [site.name]
+          const external = Boolean(p.data.href)
+          return (
+            <li data-tags={p.data.tags.join(' ')}>
+              <h3>
+                <a class="blog-link" href={postUrl(p)} {...(external && { target: '_blank', rel: 'noopener' })}>{p.data.title}</a>
+                {p.data.draft && <span class="draft">draft</span>}
+              </h3>
+              <p class="blog-authors">
+                {authors.map((a, i) => (
+                  <>{i > 0 && ', '}{a === site.name ? <strong>{a}</strong> : a}</>
+                ))}
+              </p>
+              <p class="blog-meta">
+                {monthYear(p.data.date)}{p.data.venue && <> &middot; {p.data.venue}</>}
+                {p.data.tags.map((t) => <span class="blog-chip">{t}</span>)}
+              </p>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<script>
+  // Tag filter (after andyrdt.com): show only posts with the chosen tag, hide empty years.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.blog-filter-btn')
+  const sections = document.querySelectorAll<HTMLElement>('.blog-year-section')
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.toggle('active', b === btn))
+      const tag = btn.dataset.tag
+      sections.forEach((section) => {
+        let anyVisible = false
+        section.querySelectorAll<HTMLElement>('.blog-list > li').forEach((item) => {
+          const show = tag === 'all' || (item.dataset.tags ?? '').split(' ').includes(tag!)
+          item.style.display = show ? '' : 'none'
+          if (show) anyVisible = true
+        })
+        section.style.display = anyVisible ? '' : 'none'
+      })
+    })
+  })
+</script>
+
+<style>
+  /* copied from andyrdt.com */
+  .blog-chip {
+    display: inline-block;
+    padding: 0 0.55em;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--fg-2);
+    font-family: inherit;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+  .blog-filter { margin-bottom: 1.8em; }
+  .blog-filter-btn {
+    margin-right: 0.55em;
+    font-size: 0.72em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .blog-filter-btn:hover { color: var(--accent); }
+  .blog-filter-btn.active { color: var(--accent); border-color: var(--accent); }
+
+  .blog-year {
+    margin: 1.5em 0 0.7em;
+    color: var(--fg-2);
+    font-size: 1em;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+  .blog-year-section:first-of-type .blog-year { margin-top: 0; }
+
+  .blog-list { list-style: none; }
+  .blog-list > li { margin-bottom: 0.7em; padding: 0.55em 0.9em; }
+  .blog-list h3 { margin-bottom: 0.1em; font-size: 17px; font-weight: 400; }
+  .blog-link { color: var(--fg); opacity: 0.85; transition: opacity 0.2s ease, color 0.2s ease; }
+  .blog-link:hover { color: var(--accent); opacity: 1; }
+  .blog-authors { color: var(--fg-2); font-size: 0.78em; letter-spacing: 0.01em; }
+  .blog-meta { color: var(--fg-2); font-size: 0.72em; letter-spacing: 0.01em; opacity: 0.8; }
+  .blog-meta .blog-chip { margin-left: 0.6em; font-size: 0.95em; }
+
+  .draft {
+    margin-left: 0.5em;
+    color: var(--accent);
+    font-size: 0.75em;
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+import Timeline from '../components/Timeline.astro'
+import Papers from '../components/Papers.astro'
+import { experience, papers, research } from '../data'
+---
+
+<Base title="Experience" description="Work experience and research of Anthony Hana.">
+  <h1 class="section">Experience</h1>
+  <Timeline entries={experience} />
+
+  <h2 class="section">Research</h2>
+  {research.length > 0 && <Timeline entries={research} />}
+  {(papers.length > 0 || research.length === 0) && <Papers papers={papers} />}
+</Base>
