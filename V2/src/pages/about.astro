@@ -1,33 +1,47 @@
 ---
 import Base from '../layouts/Base.astro'
-import { site } from '../data'
+import { interests } from '../data'
 ---
 
 <Base title="About" description="About Anthony Hana.">
   <h1 class="section">About</h1>
   <div class="prose">
     <p>
-      I'm currently pursuing a bachelor's degree at <a href="https://www.mcmaster.ca/" target="_blank" rel="noopener">McMaster University</a>, where I study Mathematics & Computer Science. 
-      During my undergraduate degree, I've had the opportunity to intern at <a href="https://ltv.ai/" target="_blank" rel="noopener">LTV.ai</a>, where I learned how to integrate AI 
-      systems at scale and gained my first exposure to production-level machine learning. Shortly after, I joined <a href="https://www.kroll.com/" target="_blank" rel="noopener">Kroll</a> 
-      as a Data Engineering Intern, where I worked on building data infrastructure and developing tools to help teams better 
+      I'm currently pursuing a bachelor's degree at <a href="https://www.mcmaster.ca/" target="_blank" rel="noopener">McMaster University</a>, where I study Mathematics & Computer Science.
+      During my undergraduate degree, I've had the opportunity to intern at <a href="https://ltv.ai/" target="_blank" rel="noopener">LTV.ai</a>, where I learned how to integrate AI
+      systems at scale and gained my first exposure to production-level machine learning. Shortly after, I joined <a href="https://www.kroll.com/" target="_blank" rel="noopener">Kroll</a>
+      as a Data Engineering Intern, where I worked on building data infrastructure and developing tools to help teams better
       understand and manage their data.
     </p>
     <p>
-      As of September 2026, I'm currently involved with <a href="https://stablfoundation.org/" target="_blank" rel="noopener">McMaster Start Coding</a>, where I serve as VP of Software Architecture, 
+      As of September 2026, I'm currently involved with <a href="https://stablfoundation.org/" target="_blank" rel="noopener">McMaster Start Coding</a>, where I serve as VP of Software Architecture,
       helping lead a team of engineers building software for students. I'm still deciding on my next destination.
     </p>
     <p>
-      Recently, I've become increasingly interested in AI security and reasoning. There's been an incredible amount of 
-      effort put into making AI systems smarter, but comparatively little discussion around making them good. 
-      As these models become more capable, I think understanding how we align, secure, and reason about them becomes just as 
-      important as improving their intelligence. It's something I've been thinking about quite a bit, 
+      Recently, I've become increasingly interested in AI security and reasoning. There's been an incredible amount of
+      effort put into making AI systems smarter, but comparatively little discussion around making them <em>good</em>.
+      As these models become more capable, I think understanding how we align, secure, and reason about them becomes just as
+      important as improving their intelligence. It's something I've been thinking about quite a bit,
       I want to try and contribute to this effort.
     </p>
     <p>
-      Outside of work, I spend a lot of time exploring various interests. I've always loved geography (<a href="https://www.geoguessr.com/" target="_blank" rel="noopener">geoguessr</a>) and maps, 
+      Outside of work, I spend a lot of time exploring various interests. I've always loved geography (<a href="https://www.geoguessr.com/" target="_blank" rel="noopener">geoguessr</a>) and maps,
       and can probably spend an unreasonable amount of time looking at either. More recently, I've found myself increasingly drawn to the mathematics side of my degree,
       particularly the more abstract and theoretical topics specifically <a href="https://en.wikipedia.org/wiki/Chaos_theory" target="_blank" rel="noopener">chaos theory</a>.
     </p>
   </div>
+
+  <h2 class="section">Now</h2>
+  <div class="prose">
+    <p class="note">(Last updated: December 2026)</p>
+    <p>
+      I'm VP of Software Architecture at <a href="https://stablfoundation.org/" target="_blank" rel="noopener">McMaster Start Coding</a>,
+      and a researcher at McMaster working on <a href="https://news.mcmaster.ca/mcmaster-and-industry-partners-awarded-7-5m-to-lead-semiconductor-research/" target="_blank" rel="noopener">CASCADE</a>.
+    </p>
+  </div>
+
+  <h2 class="section">Things that interest me</h2>
+  <ul class="bullets">
+    {interests.map((page) => <li><a href={`/interests/${page.slug}/`}>{page.title}</a></li>)}
+  </ul>
 </Base>

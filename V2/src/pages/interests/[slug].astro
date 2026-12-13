@@ -1,0 +1,39 @@
+---
+// One page per "Things that interest me" list on About. The lists live in src/data.ts.
+import Base from '../../layouts/Base.astro'
+import { interests } from '../../data'
+
+export function getStaticPaths() {
+  return interests.map((page) => ({ params: { slug: page.slug }, props: { page } }))
+}
+
+const { page } = Astro.props
+---
+
+<Base title={page.title} description={page.intro}>
+  <h1 class="section">{page.title}</h1>
+  <p class="note intro">{page.intro}</p>
+
+  {page.groups.length === 0 && <p>Nothing here yet. Check back soon.</p>}
+
+  {page.groups.map((group) => (
+    <section>
+      {group.heading && <h2>{group.heading}</h2>}
+      <ul class="bullets">
+        {group.items.map((item) => (
+          <li>
+            {item.href ? <a href={item.href} target="_blank" rel="noopener">{item.title}</a> : item.title}
+            {(item.where || item.by) && <> – {[item.where, item.by].filter(Boolean).join(', ')}</>}
+            {item.year && <> ({item.year})</>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .intro { margin-bottom: 1.2em; }
+  h2 { margin: 1.4em 0 0.4em; font-size: 1.2rem; font-weight: 500; }
+  section:first-of-type h2 { margin-top: 0; }
+</style>
