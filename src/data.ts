@@ -47,6 +47,8 @@ export interface Favorite {
   /** Author, speaker or creator. */
   by?: string
   year?: number | string
+  /** A second link shown after the entry, such as an author's later note on it. */
+  related?: { label: string; href: string }
 }
 
 /**
@@ -87,7 +89,7 @@ export const interests: { slug: string; title: string; intro: string; groups: { 
   {
     slug: 'articles',
     title: 'Articles',
-    intro: 'Articles, papers, and projects I keep coming back to.',
+    intro: 'Articles, books, papers, and projects I keep coming back to.',
     groups: [
       {
         heading: 'Articles',
@@ -99,6 +101,18 @@ export const interests: { slug: string; title: string; intro: string; groups: { 
             href: 'https://institute.deepmind.com/essays/privacy-and-oversight-are-not-mutually-exclusive/',
             by: 'Maham, Dafoe & Trask',
             year: 2026,
+          },
+        ],
+      },
+      {
+        heading: 'Books',
+        items: [
+          {
+            title: 'Neural Networks and Deep Learning',
+            href: 'https://mottosso.com/nnadl_site/chap1.html',
+            by: 'Michael Nielsen',
+            year: 2015,
+            related: { label: "the author's 2026 note on taking it down", href: 'https://neuralnetworksanddeeplearning.com/' },
           },
         ],
       },

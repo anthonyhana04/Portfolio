@@ -25,6 +25,7 @@ const { page } = Astro.props
             {item.href ? <a href={item.href} target="_blank" rel="noopener">{item.title}</a> : item.title}
             {(item.where || item.by) && <> – {[item.where, item.by].filter(Boolean).join(', ')}</>}
             {item.year && <> ({item.year})</>}
+            {item.related && <> · see <a href={item.related.href} target="_blank" rel="noopener">{item.related.label}</a></>}
           </li>
         ))}
       </ul>
