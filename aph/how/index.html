@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-hkbrpulz> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      // Apply the saved theme before first paint so dark mode doesn't flash light.
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light')
+      } catch {}
+    </script><title>How the data was collected · Anthony Hana</title><meta name="description" content="How five months of group-chat poker became a ledger, and why the numbers can be trusted."><meta name="theme-color" content="#ede6d6"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="https://anthonyhana.com/aph/how/"><link rel="stylesheet" href="/_astro/Base.eeuwDkFz.css"><style>.aph-header[data-astro-cid-rqnfqwgr]{text-align:center;margin-bottom:2.5em}.aph-title[data-astro-cid-rqnfqwgr]{font-size:40px;font-weight:500;line-height:1.2}.aph-sub[data-astro-cid-rqnfqwgr]{color:var(--fg-2);margin-top:.3em;font-size:16px}.back[data-astro-cid-rqnfqwgr]{margin-top:2.5em;font-size:16px}
+</style></head> <body data-astro-cid-hkbrpulz> <header class="site-header" data-astro-cid-hkbrpulz> <div class="wrap" data-astro-cid-hkbrpulz> <a class="site-title" rel="author" href="/" data-astro-cid-hkbrpulz>Anthony Hana</a> <nav class="site-nav" aria-label="Main" data-astro-cid-hkbrpulz> <input type="checkbox" id="nav-trigger" class="nav-trigger" data-astro-cid-hkbrpulz> <label for="nav-trigger" aria-label="Toggle navigation menu" data-astro-cid-hkbrpulz> <span class="menu-icon" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz></span><span data-astro-cid-hkbrpulz></span></span> </label> <button class="theme-toggle-icon" id="theme-toggle" type="button" aria-label="Toggle dark mode" data-astro-cid-hkbrpulz> <span class="icon-container" aria-hidden="true" data-astro-cid-hkbrpulz> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-hkbrpulz><circle cx="12" cy="12" r="5" data-astro-cid-hkbrpulz></circle><g class="sun-rays" data-astro-cid-hkbrpulz><line x1="12" y1="1" x2="12" y2="3" data-astro-cid-hkbrpulz></line><line x1="12" y1="21" x2="12" y2="23" data-astro-cid-hkbrpulz></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" data-astro-cid-hkbrpulz></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" data-astro-cid-hkbrpulz></line><line x1="1" y1="12" x2="3" y2="12" data-astro-cid-hkbrpulz></line><line x1="21" y1="12" x2="23" y2="12" data-astro-cid-hkbrpulz></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" data-astro-cid-hkbrpulz></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" data-astro-cid-hkbrpulz></line></g></svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-hkbrpulz><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-hkbrpulz></path><path class="moon-star" stroke="none" d="M18.6 1.2 Q19.05 3.75 21.6 4.2 Q19.05 4.65 18.6 7.2 Q18.15 4.65 15.6 4.2 Q18.15 3.75 18.6 1.2 Z" data-astro-cid-hkbrpulz></path></svg> </span> </button> <div class="trigger" data-astro-cid-hkbrpulz> <a class="page-link" href="/about/" data-astro-cid-hkbrpulz>about</a><a class="page-link" href="/experience/" data-astro-cid-hkbrpulz>experience</a><a class="page-link" href="/blog/" data-astro-cid-hkbrpulz>blog</a> </div> </nav> </div> </header> <main class="wrap" data-astro-cid-hkbrpulz>  <article class="post" data-astro-cid-rqnfqwgr> <header class="aph-header" data-astro-cid-rqnfqwgr> <h1 class="aph-title" data-astro-cid-rqnfqwgr>How the data was collected</h1> <p class="aph-sub" data-astro-cid-rqnfqwgr><a href="/aph/" data-astro-cid-rqnfqwgr>← Back to the results</a></p> </header> <div class="post-content" data-astro-cid-rqnfqwgr> <p>Five months of poker at the Broadway house, and all the records lived in one place: the
+group chat. Buy-ins, cash-outs, screenshots of results sheets and e-transfers were all mixed
+in with memes, “poker tn?” and hella trash talk. This is how I turned that into the numbers on
+<a href="/aph/">the results page</a>, and why I trust them.</p>
+<h2 id="the-short-version">The short version</h2>
+<ol>
+<li>Download the whole chat, attachments included.</li>
+<li>Have an AI (Claude Opus 5.5 xhigh) read all of it and propose what happened each night.</li>
+<li>Answer its questions wherever the chat didn’t say.</li>
+<li>Clean out everything that isn’t poker.</li>
+<li>Do the math, and refuse to fudge it when it doesn’t add up.</li>
+<li>Check it by hand, then publish only the approved numbers.</li>
+</ol>
+<h2 id="1-getting-the-data-off-my-phone">1. Getting the data off my phone</h2>
+<p>iMessage has no “export this chat” button. I used an open-source tool,
+<a href="https://github.com/ReagentX/imessage-exporter">imessage-exporter</a>, which turns the Messages
+database on a Mac into web pages.</p>
+<p>The first export came out without the pictures, so I redid it with attachments switched on.
+Even then, <strong>40 attachments</strong> were missing: the chat knew a photo had been sent, but the file
+was gone. A few of those were results sheets, so I tracked down five of the important ones by
+hand.</p>
+<p>That left <strong>2,695 messages</strong> (July 13 to December 18), <strong>42 files</strong> and <strong>22 people</strong>.</p>
+<h2 id="2-handing-it-to-an-ai">2. Handing it to an AI</h2>
+<p>I worked with <strong>Claude Opus 5.5 xhigh</strong> in Claude Code. It read the whole export and helped me build
+the tools. It had five ground rules:</p>
+<ul>
+<li><strong>Never invent a player, an amount or a date.</strong></li>
+<li><strong>If something is ambiguous, flag it and ask.</strong></li>
+<li><strong>Never merge two people just because their names look alike.</strong></li>
+<li><strong>Never edit or delete the original export.</strong></li>
+<li><strong>Never force a night to balance.</strong> If it’s off, record that it’s off.</li>
+</ul>
+<p>It found <strong>30 game nights</strong>, matched results sheets to them, and wrote up what it thought
+happened each night, along with a list of everything it wasn’t sure about.</p>
+<h2 id="3-the-questions">3. The questions</h2>
+<p>The AI came back with <strong>more than 35 questions</strong> for me. For example:</p>
+<ul>
+<li><em>Two results sheets for the same night disagree. Which one counts?</em> The second one, always.</li>
+<li><em>Bruce shows up as a contact and as an email address. Same person?</em> Yes. Same with Tommy.</li>
+<li><em>Sky and Skyler: same person?</em> No, and only Skyler ever played.</li>
+<li><em>Half the cash-outs for one night were never posted. Does it count?</em> No. It’s marked
+“incomplete” and left out of the totals.</li>
+<li><em>On the Nov 1 sheet, two people’s cash-outs are just 👍. What does that mean?</em> Broke even.
+Under that reading the night balances to the cent, and under any other it doesn’t.</li>
+</ul>
+<h2 id="4-cleaning">4. Cleaning</h2>
+<p>Most of a group chat isn’t poker. <strong>1,485 of the 2,695 messages (55%)</strong> were filtered out.
+What stayed were the 68 messages the numbers come straight from, plus about 1,140 that give
+context: who’s coming, what time, who’s banking, lists of names.</p>
+<p>I also dropped 19 attachments that weren’t evidence: stickers, memoji, photos of people, and
+one screenshot that showed someone’s home address. Nothing was deleted, though. The original
+export is untouched, and every filtered item is listed with the reason it was left out.</p>
+<h2 id="5-the-math">5. The math</h2>
+<blockquote>
+<p><strong>Net = total cash-out − total buy-ins</strong></p>
+</blockquote>
+<p>Poker is zero-sum, so every night should add up to exactly $0. That’s a built-in error check.
+Of the 23 counted nights, <strong>17 balanced to the cent</strong>. The other 6 were off by small amounts,
+usually from a chip miscount:</p>
+<blockquote>
+<p>“We’re missing $15”
+— Kevin, the morning after the biggest night ($925, Dec 4)</p>
+</blockquote>
+<p>The house rule: <strong>whoever’s up the most covers it.</strong> That’s tracked as its own stat (“who ate
+the shortfall”) and never changes anyone’s net. Over five months it came to <strong>$39.75</strong>. Named
+players covered $39.50. The last <strong>$0.25</strong> is from Aug 29, and nobody recorded who ate it.
+Against $10,626 put on the table, that’s about a third of a percent.</p>
+<h2 id="6-why-the-numbers-are-legit">6. Why the numbers are legit</h2>
+<ul>
+<li><strong>Every number points to its source.</strong> Each buy-in and cash-out links to the message or sheet
+it came from. It’s marked <em>stated</em> (someone said it), <em>derived</em> (the math forces it) or
+<em>inferred</em> (a judgment call I approved).</li>
+<li><strong>I checked every sheet by hand</strong> against what the AI proposed, and answered every open
+question myself.</li>
+<li><strong>Totals are tested.</strong> The reviewed numbers (23 games, 17 balanced, $39.75 short, who ate
+what) are written down as checks. If the database doesn’t match all of them, nothing is
+published.</li>
+<li><strong>The source is fingerprinted.</strong> If any original file changes, the loader refuses to run.</li>
+<li><strong>Nothing is edited in place.</strong> A correction is a new entry pointing at the old one.</li>
+<li><strong>Incomplete nights don’t count.</strong> If a night is missing results, it’s listed as not counted
+instead of guessed.</li>
+</ul>
+<h2 id="what-stays-private">What stays private</h2>
+<p>The chat itself stays private: no screenshots, phone numbers, emails or message history. The
+handful of quotes on these pages were picked by hand.</p>
+<details>
+<summary>Under the hood</summary>
+<ul>
+<li>Two small <strong>Go</strong> programs. One reads the export; the other cleans the data and builds the
+database.</li>
+<li>A <strong>PostgreSQL</strong> database. The ledger is append-only, with an audit log of every change.</li>
+<li>The results page is exported from the database as one Markdown file. There’s no live
+server.</li>
+<li>No Python, no custom ML model. The AI read and proposed; I decided.</li>
+</ul>
+</details>
+ </div> <p class="back" data-astro-cid-rqnfqwgr><a href="/aph/" data-astro-cid-rqnfqwgr>← Back to the results</a></p> </article>  </main> <footer class="site-footer" data-astro-cid-hkbrpulz> <div class="wrap" data-astro-cid-hkbrpulz> <ul class="contact-list" data-astro-cid-hkbrpulz> <li class="name" data-astro-cid-hkbrpulz>Anthony Hana</li> <li data-astro-cid-hkbrpulz> <a href="mailto:anthonyhana04@gmail.com" data-astro-cid-hkbrpulz> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="grey" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" data-astro-cid-hkbrpulz></path><polyline points="22,6 12,13 2,6" data-astro-cid-hkbrpulz></polyline></svg> anthonyhana04@gmail.com </a> </li> <li data-astro-cid-hkbrpulz> <a href="/resume.pdf" target="_blank" rel="noopener" data-astro-cid-hkbrpulz> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="grey" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-astro-cid-hkbrpulz></path><polyline points="14 2 14 8 20 8" data-astro-cid-hkbrpulz></polyline><line x1="16" y1="13" x2="8" y2="13" data-astro-cid-hkbrpulz></line><line x1="16" y1="17" x2="8" y2="17" data-astro-cid-hkbrpulz></line></svg>
+resume
+</a> </li> <li data-astro-cid-hkbrpulz> <a href="https://github.com/anthonyhana04" target="_blank" rel="noopener" aria-label="GitHub: anthonyhana04" data-astro-cid-hkbrpulz> <svg width="16" height="16" viewBox="0 0 24 24" fill="grey" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" data-astro-cid-hkbrpulz></path></svg> anthonyhana04 </a> </li><li data-astro-cid-hkbrpulz> <a href="https://linkedin.com/in/anthony-hana-797a3a208/" target="_blank" rel="noopener" aria-label="LinkedIn: anthony-hana" data-astro-cid-hkbrpulz> <svg width="16" height="16" viewBox="0 0 24 24" fill="grey" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" data-astro-cid-hkbrpulz></path></svg> anthony-hana </a> </li> </ul> </div> </footer><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement,t=e.getAttribute(`data-theme`)===`dark`?`light`:`dark`;e.classList.add(`theme-anim`),e.setAttribute(`data-theme`,t);try{localStorage.setItem(`theme`,t)}catch{}});</script> </body> </html>
