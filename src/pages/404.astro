@@ -1,0 +1,31 @@
+---
+// Shown for any page that doesn't exist (GitHub Pages serves dist/404.html).
+// A memento of the 404 page on stabl.rocks, where Sigma (the McMaster Computing Outreach
+// mascot) eats pages.
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="Page not found" description="Sigma ate this page.">
+  <h1 class="section nf">Sigma ate this page.</h1>
+  <div class="prose">
+    <p>Whatever was at <code id="nf-path">this address</code> summed to zero. Head back <a href="/">home</a>.</p>
+    <p class="note">
+      Inspired by <a href="https://stabl.rocks" target="_blank" rel="noopener">stabl.rocks</a>, a site I worked on.
+      <a href="http://www.cas.mcmaster.ca/~anand/McMasterComputingOutreachShirtStory.pdf" target="_blank" rel="noopener">Read Sigma's story.</a>
+    </p>
+  </div>
+
+  <script is:inline>
+    try {
+      var p = decodeURIComponent(location.pathname)
+      if (p && p !== '/404.html' && p !== '/404/') document.getElementById('nf-path').textContent = p
+    } catch (e) {}
+  </script>
+</Base>
+
+<style>
+  /* Keeps the text where it sat when the page had a picture above it. */
+  .section.nf { margin-top: 190px; }
+  code { font-size: 0.9em; word-break: break-all; }
+  .note { font-size: 0.9em; }
+</style>
